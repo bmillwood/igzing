@@ -164,8 +164,12 @@ jobs:
         with:
           path: site
 
+  # The github-pages environment only accepts main, and refuses a job from
+  # anywhere else before any of its steps run, so the condition has to be
+  # here: everything else is a dry run.
   deploy:
     needs: assemble
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -175,15 +179,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        if: github.ref == 'refs/heads/main'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
 
   # Says that the preview is live once it is, on the pull request that
   # triggered this. The last such comment is deleted first, so that there's
-  # only ever one, but each deploy still notifies.
+  # only ever one, but each deploy still notifies. On a dry run, where deploy
+  # is skipped, it's posted anyway, so that this job gets tried out too.
   comment:
     needs: [assemble, deploy]
-    if: needs.assemble.outputs.sha
+    if: ${{ !failure() && !cancelled() && needs.assemble.outputs.sha }}
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
