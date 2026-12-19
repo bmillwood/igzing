@@ -183,10 +183,15 @@ jobs:
 
   # Says that the preview is live once it is, on the pull request that
   # triggered this. The last such comment is deleted first, so that there's
-  # only ever one, but each deploy still notifies. On a dry run, where deploy
-  # is skipped, it's posted anyway, so that this job gets tried out too.
+  # only ever one, but each deploy still notifies.
   comment:
+    # this only needs deploy so the comment isn't posted before the URL is ready
     needs: [assemble, deploy]
+    # however, dry runs don't (can't) run deploys. in order to still dry-run the
+    # comment step, we'd like to run even if deploy is skipped.
+    # to do this, use any status check function, which causes the default
+    # skipping behaviour to be overruled, per:
+    # https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions
     if: ${{ !failure() && !cancelled() && needs.assemble.outputs.sha }}
     runs-on: ubuntu-latest
     permissions:
