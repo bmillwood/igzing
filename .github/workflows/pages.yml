@@ -49,13 +49,13 @@ jobs:
       # try out a change to this file. Building it here rather than keeping an
       # artifact from main's last CI run means main's site can't expire, at
       # the cost of a minute or so per deploy.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.repository.default_branch }}
-      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - uses: cachix/install-nix-action@v32.1.1
         with:
           nix_path: nixpkgs=https://github.com/NixOS/nixpkgs/archive/${{ env.nixpkgs_version }}.tar.gz
-      - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+      - uses: cachix/cachix-action@v17
         with:
           name: bmillwood
       - run: nix-build -A site
@@ -160,7 +160,7 @@ jobs:
 
       # A dry run uploads this too, so that what it would have deployed is
       # there to be downloaded and looked at.
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+      - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: site
 
@@ -179,7 +179,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+        uses: actions/deploy-pages@v5.0.1
 
   # Says that the preview is live once it is, on the pull request that
   # triggered this. The last such comment is deleted first, so that there's
