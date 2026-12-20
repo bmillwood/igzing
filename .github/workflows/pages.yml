@@ -55,7 +55,7 @@ jobs:
       - uses: cachix/install-nix-action@v32.1.1
         with:
           nix_path: nixpkgs=https://github.com/NixOS/nixpkgs/archive/${{ env.nixpkgs_version }}.tar.gz
-      - uses: cachix/cachix-action@v17
+      - uses: cachix/cachix-action@v18.0.0
         with:
           name: bmillwood
       - run: nix-build -A site

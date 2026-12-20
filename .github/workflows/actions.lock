@@ -8,7 +8,7 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
-        - 'cachix/cachix-action@v17'
+        - 'cachix/cachix-action@v18.0.0'
         - 'cachix/install-nix-action@v32.1.1'
     '.github/workflows/fetch.yml':
         - 'actions/checkout@v7.0.1'
@@ -18,7 +18,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/deploy-pages@v5.0.1'
         - 'actions/upload-pages-artifact@v5.0.0'
-        - 'cachix/cachix-action@v17'
+        - 'cachix/cachix-action@v18.0.0'
         - 'cachix/install-nix-action@v32.1.1'
 dependencies:
     'actions/checkout@v7.0.1':
@@ -48,9 +48,9 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
-    'cachix/cachix-action@v17':
-        ref: 'v17'
-        commit: 'sha1-38b082610b782e7e93e209c35fd730d399dee866'
+    'cachix/cachix-action@v18.0.0':
+        ref: 'v18.0.0'
+        commit: 'sha1-982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d'
         owner_id: 36824654
         repo_id: 211717886
     'cachix/install-nix-action@v32.1.1':
