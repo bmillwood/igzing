@@ -13,5 +13,6 @@ pkgs.mkShell {
     pkgs.elm2nix
     pkgs.ruff
   ];
+  SCOWL = "${pkgs.scowl}/share/dict";
   PLAYWRIGHT_BROWSERS_PATH = pkgs.playwright-driver.browsers;
 }
