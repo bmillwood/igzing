@@ -68,6 +68,7 @@ jobs:
       # In full, and shortened for pages.yml's comment on the pull request.
       - run: nix-shell --run 'PYTHONPATH=pipeline python -m igzing_data diff --base result-base/data --this result/data > compare/data.txt'
       - run: nix-shell --run 'PYTHONPATH=pipeline python -m igzing_data diff --base result-base/data --this result/data --limit 20 > compare/data-short.md'
+      - run: nix-shell --run 'PYTHONPATH=pipeline python -m igzing_data health --base result-base/data --this result/data --limit 20 >> compare/data-short.md'
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: compare-pr-${{ github.event.number }}

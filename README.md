@@ -135,6 +135,12 @@ pull request gets this as well, in its preview comment and in full at
 `pr/N/compare/data.txt`. To compare with the base, CI builds it with the
 base's own nixpkgs.
 
+`python -m igzing_data health --this _build/data` measures how good a build's
+dictionary is: how much of [SCOWL](http://wordlist.aspell.net/), a set of word
+lists we don't otherwise use, is guessable, which are the most frequent words
+missing, and a random sample to spot-check. With `--base` it compares coverage
+with another build's, and pull requests get that in their preview comment.
+
 After changing Elm dependencies, regenerate the Nix lock files:
 `elm2nix convert > elm-srcs.nix && elm2nix snapshot`.
 

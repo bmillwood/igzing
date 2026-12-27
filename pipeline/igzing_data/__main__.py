@@ -1,7 +1,7 @@
 import argparse
 import pathlib
 
-from igzing_data import build, diff
+from igzing_data import build, diff, health
 from igzing_data.sources import britfone, cmudict, wiktionary
 
 FETCHERS = {
@@ -37,12 +37,25 @@ def main() -> None:
         "--limit", type=int, help="list at most this many items of each kind"
     )
 
+    health_parser = commands.add_parser(
+        "health", help="measure how good a build's dictionary is"
+    )
+    health_parser.add_argument("--this", type=pathlib.Path, required=True)
+    health_parser.add_argument(
+        "--base", type=pathlib.Path, help="another build to compare coverage with"
+    )
+    health_parser.add_argument(
+        "--limit", type=int, default=50, help="how many words to list of each kind"
+    )
+
     args = parser.parse_args()
     if args.command == "fetch":
         for name in args.sources or FETCHERS:
             FETCHERS[name](refresh=args.refresh)
     elif args.command == "build":
         build.build(out=args.out)
+    elif args.command == "health":
+        print(health.report(this=args.this, base=args.base, limit=args.limit), end="")
     else:
         print(diff.report(base=args.base, this=args.this, limit=args.limit), end="")
 
