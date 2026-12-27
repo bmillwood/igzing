@@ -1,0 +1,19 @@
+on:
+  push:
+    branches:
+      - 'renovate/**'
+    paths:
+      - frontend/elm.json
+  # A dry run: regenerate the files and show the diff, but don't push.
+  pull_request:
+    paths:
+      - .github/workflows/elm-deps.yml
+
+jobs:
+  elm-deps:
+    permissions:
+      contents: read
+      id-token: write
+    uses: bmillwood/.github/.github/workflows/elm-deps.yml@main
+    with:
+      directory: frontend
