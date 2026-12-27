@@ -10,6 +10,7 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'cachix/cachix-action@v18.0.0'
         - 'cachix/install-nix-action@v32.1.1'
+    '.github/workflows/elm-deps.yml': []
     '.github/workflows/fetch.yml':
         - 'actions/checkout@v7.0.1'
         - 'cachix/install-nix-action@v32.1.1'
